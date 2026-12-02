@@ -17,9 +17,16 @@ Projet fil rouge du cours de POO en C++ moderne (C++23).
 
     cmake --preset debug
     cmake --build --preset debug
-    ./build/debug/uin-campus
-    ./build/debug/uin-campus --version
-    ./build/debug/uin-campus --aide
+    ./build/debug/app/uin-campus
+    ./build/debug/app/uin-campus --version
+    ./build/debug/app/uin-campus --aide
+
+## Installer (version Release)
+
+    cmake --preset release
+    cmake --build --preset release
+    cmake --install build/release --prefix ~/.local
+    ~/.local/bin/uin-campus --version
 
 ## Qualité
 
@@ -28,6 +35,6 @@ Projet fil rouge du cours de POO en C++ moderne (C++23).
 
 ## Structure
 
-    include/uincampus/  version, regles, saisie, calculs
-    src/                implémentations
-    app/                main.cpp
+    include/uincampus/  uincampus (parapluie), version, regles, saisie, calculs
+    src/                CMakeLists.txt, config.hpp.in, implémentations
+    app/                CMakeLists.txt, main.cpp

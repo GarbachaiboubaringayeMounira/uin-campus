@@ -1,0 +1,55 @@
+
+=== A.1  Bibliothèque statique libuincalculs.a ===
+$ g++ -std=c++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Iinclude -c src/regles.cpp -o obj/regles.o
+$ g++ -std=c++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Iinclude -c src/calculs.cpp -o obj/calculs.o
+$ ar rcs statique/libuincalculs.a obj/regles.o obj/calculs.o
+$ ar t statique/libuincalculs.a
+regles.o
+calculs.o
+$ g++ -std=c++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Iinclude utilisation.cpp -Lstatique -luincalculs -o utilisation_statique
+$ ./utilisation_statique
+Moyenne pondérée : 11.25
+Mention          : Passable
+
+=== A.2  Bibliothèque dynamique libuincalculs.so ===
+$ g++ -std=c++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Iinclude -fPIC -shared src/regles.cpp src/calculs.cpp -o dynamique/libuincalculs.so
+$ g++ -std=c++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Iinclude utilisation.cpp -Ldynamique -luincalculs -o utilisation_dynamique
+--- sans LD_LIBRARY_PATH (une erreur est ATTENDUE) :
+./utilisation_dynamique: error while loading shared libraries: libuincalculs.so: cannot open shared object file: No such file or directory
+(code de retour 127)
+--- avec LD_LIBRARY_PATH :
+Moyenne pondérée : 11.25
+Mention          : Passable
+
+=== A.3  Tailles des deux exécutables ===
+$ ls -l utilisation_statique utilisation_dynamique statique/libuincalculs.a dynamique/libuincalculs.so
+-rwxrwxr-x 1 mounira mounira  30784 Dec  1 21:37 dynamique/libuincalculs.so
+-rw-rw-r-- 1 mounira mounira  33500 Dec  1 21:37 statique/libuincalculs.a
+-rwxrwxr-x 1 mounira mounira 269336 Dec  1 21:37 utilisation_dynamique
+-rwxrwxr-x 1 mounira mounira 279272 Dec  1 21:37 utilisation_statique
+
+=== A.4  Symboles de calculs.o (T = défini, U = non défini) ===
+                 U __assert_fail
+                 U pow
+                 U round
+                 U sqrt
+                 U __stack_chk_fail
+0000000000000467 T uin::compterValidees(std::span<double const, 18446744073709551615ul>, double)
+00000000000002c3 T uin::calculerStatistiques(std::span<double const, 18446744073709551615ul>)
+0000000000000000 T uin::somme(std::span<double const, 18446744073709551615ul>)
+0000000000000061 T uin::moyenne(std::span<double const, 18446744073709551615ul>)
+000000000000011f T uin::moyenne(std::span<double const, 18446744073709551615ul>, std::span<double const, 18446744073709551615ul>)
+00000000000004b2 T uin::arrondir(double, int)
+                 U std::__glibcxx_assert_fail(char const*, int, char const*, char const*)
+--- seulement sqrt et pow :
+                 U pow
+                 U sqrt
+
+=== A.5  ldd sur l'exécutable dynamique ===
+	libuincalculs.so => dynamique/libuincalculs.so (0x000071520411f000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000715203e00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000715203cf3000)
+
+=== A.6  Nom décoré de uin::arrondir ===
+00000000000004b2 T _ZN3uin8arrondirEdi
+uin::arrondir(double, int)
