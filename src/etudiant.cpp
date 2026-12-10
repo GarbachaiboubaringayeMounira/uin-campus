@@ -7,15 +7,12 @@
 
 namespace uin {
 
-Etudiant::Etudiant(Identite identite) : identite_{std::move(identite)}
+Etudiant::Etudiant(Identite identite)
+    : Personne{EtatCivil{.nom = std::move(identite.nom), .prenom = std::move(identite.prenom)}},
+      matricule_{std::move(identite.matricule)}
 {
-    if (identite_.matricule.empty()) {
-        throw std::invalid_argument("Étudiant : le matricule est obligatoire");
-    }
-    if (identite_.nom.empty() || identite_.prenom.empty()) {
-        throw std::invalid_argument(std::format(
-            "Étudiant {} : le nom et le prénom sont obligatoires", identite_.matricule));
-    }
+    // La validation du nom et du prénom est faite par Personne.
+    verifierNonVide(matricule_, "Le matricule");
 }
 
 Etudiant::Etudiant(Identite identite, std::initializer_list<ResultatUE> resultats)
@@ -26,10 +23,7 @@ Etudiant::Etudiant(Identite identite, std::initializer_list<ResultatUE> resultat
     }
 }
 
-std::string Etudiant::nomComplet() const
-{
-    return std::format("{} {}", identite_.prenom, identite_.nom);
-}
+// Etudiant::nomComplet() est supprimée : la version de Personne suffit.
 
 void Etudiant::enregistrerResultat(const UE& ue, Note note)
 {

@@ -36,6 +36,7 @@ Projet fil rouge du cours de POO en C++ moderne (C++23).
 ## Structure
 
     include/uincampus/  uincampus (parapluie), version, regles, saisie, calculs,
-                        note, ue, etudiant (Identite)
+                        note, ue, etudiant (Identite),
+                        personne, enseignant, administratif
     src/                CMakeLists.txt, config.hpp.in, implémentations
     app/                CMakeLists.txt, main.cpp

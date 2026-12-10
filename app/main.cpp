@@ -43,7 +43,29 @@ void afficherAide()
     return Suite::Continuer;
 }
 
-void afficherReleve(const uin::Etudiant& etudiant)
+/// Affiche le rôle et le nom d'un signataire, quel que soit son type de personne.
+void afficherSignataire(std::string_view role, const uin::Personne& personne)
+{
+    // Attention : le type statique est Personne, donc c'est Personne::nomComplet() qui est appelée.
+    std::println("{:<26}{}", role, personne.nomComplet());
+}
+
+[[nodiscard]] uin::EtatCivil saisirEtatCivil()
+{
+    return {
+        .nom = uin::lireTexteNonVide("   Nom : "),
+        .prenom = uin::lireTexteNonVide("   Prénom : "),
+    };
+}
+
+[[nodiscard]] uin::Grade saisirGrade()
+{
+    std::println("   1. Assistant  2. Maître-assistant  3. Maître de conférences  4. Professeur");
+    return static_cast<uin::Grade>(uin::lireEntier("   Grade (1 à 4) : ", 1, 4) - 1);
+}
+
+void afficherReleve(const uin::Etudiant& etudiant, const uin::Enseignant& responsable,
+                    const uin::Administratif& agent)
 {
     std::println("\n{:=<72}", "");
     std::println("Relevé de notes — {} ({})", etudiant.nomComplet(), etudiant.matricule());
@@ -64,6 +86,13 @@ void afficherReleve(const uin::Etudiant& etudiant)
                      uin::arrondir(etudiant.moyenne()), etudiant.creditsObtenus(),
                      etudiant.creditsInscrits(), uin::libelle(etudiant.mention()));
     }
+
+    // Ici le type statique est Enseignant : le titre apparaît.
+    std::println("Responsable : {} ({})", responsable.nomComplet(), responsable.grade());
+    std::println("{:-<72}", "");
+    // Ici le type statique est Personne : le titre disparaît (corrigé au chapitre 13).
+    afficherSignataire("Visa du responsable :", responsable);
+    afficherSignataire("Établi par :", agent);
 }
 
 [[nodiscard]] uin::UE saisirUE(int numero)
@@ -97,12 +126,23 @@ int main(int argc, char* argv[])
     try {
         std::println("UIN-Campus {} — Relevé d'un étudiant\n", uin::version());
 
+        std::println("Responsable pédagogique");
+        uin::EtatCivil etatCivilResponsable = saisirEtatCivil();
+        const uin::Grade grade = saisirGrade();
+        const uin::Enseignant responsable{std::move(etatCivilResponsable), grade,
+                                          uin::lireTexteNonVide("   Spécialité : ")};
+
+        std::println("\nAgent de scolarité");
+        const uin::Administratif agent{saisirEtatCivil(), "Scolarité",
+                                       uin::lireTexteNonVide("   Fonction : ")};
+
+        std::println("\nÉtudiant");
         // Dans une liste entre accolades, les initialiseurs sont évalués dans l'ordre :
         // les questions sont posées de haut en bas.
         uin::Etudiant etudiant{{
-            .matricule = uin::lireTexteNonVide("Matricule : "),
-            .nom = uin::lireTexteNonVide("Nom : "),
-            .prenom = uin::lireTexteNonVide("Prénom : "),
+            .matricule = uin::lireTexteNonVide("   Matricule : "),
+            .nom = uin::lireTexteNonVide("   Nom : "),
+            .prenom = uin::lireTexteNonVide("   Prénom : "),
         }};
 
         const int nbUE = uin::lireEntier("Nombre d'UE (1 à 30) : ", 1, 30);
@@ -111,7 +151,7 @@ int main(int argc, char* argv[])
             etudiant.enregistrerResultat(ue, uin::Note{uin::lireNote("   Note : ")});
         }
 
-        afficherReleve(etudiant);
+        afficherReleve(etudiant, responsable, agent);
     } catch (const std::exception& e) {
         std::println(stderr, "Erreur : {}", e.what());
         return EXIT_FAILURE;
