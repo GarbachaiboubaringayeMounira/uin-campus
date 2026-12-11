@@ -37,6 +37,6 @@ Projet fil rouge du cours de POO en C++ moderne (C++23).
 
     include/uincampus/  uincampus (parapluie), version, regles, saisie, calculs,
                         note, ue, etudiant (Identite),
-                        personne, enseignant, administratif
+                        personne, enseignant, administratif, evaluation
     src/                CMakeLists.txt, config.hpp.in, implémentations
     app/                CMakeLists.txt, main.cpp

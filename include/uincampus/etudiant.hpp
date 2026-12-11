@@ -7,6 +7,7 @@
 
 #include <initializer_list>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace uin {
@@ -37,6 +38,7 @@ class Etudiant : public Personne {
 
     [[nodiscard]] const std::string& matricule() const { return matricule_; }
     // nom(), prenom(), nomComplet() : hérités de Personne
+    [[nodiscard]] std::string_view statut() const override { return "Étudiant"; }
 
     /// Enregistre la note obtenue dans une UE.
     /// Si l'UE figure déjà dans les résultats, sa note est remplacée.
