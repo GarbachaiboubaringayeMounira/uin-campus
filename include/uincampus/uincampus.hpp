@@ -17,3 +17,7 @@
 #include "uincampus/saisie.hpp"
 #include "uincampus/ue.hpp"
 #include "uincampus/version.hpp"
+#include "uincampus/poste.hpp"
+#include "uincampus/laboratoire.hpp"
+#include "uincampus/creneau.hpp"
+#include "exceptions.hpp"
