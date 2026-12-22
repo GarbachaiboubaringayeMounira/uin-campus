@@ -4,7 +4,23 @@
 #include <stdexcept>
 
 int main() {
-     try {
+
+    try {
+            uin::creneau c4("20/12/2026", "25:90", "10:00");
+            std::cout << "Heure invalide acceptee.\n";
+
+        } catch (const std::invalid_argument& erreur) {
+            std::cout << "Erreur heure : " << erreur.what() << '\n';
+        }
+
+        try {
+            uin::creneau c5("20/12/2026", "10:00", "08:00");
+            std::cout << "Intervalle incorrect accepte. \n";
+        } catch (const std::invalid_argument& erreur) {
+            std::cout << "Erreur intervalle : << erreur.what() << '\n";
+        }
+    
+    try {
         uin::creneau c1(
             "20/12/2026",
             "08:00",
@@ -25,6 +41,7 @@ int main() {
          std::cout << "Deuxieme date acceptee. \n";
     } catch (const
     std::invalid_argument& erreur) {
+
         std::cout << "Erreur : " << erreur.what() << '\n';
 
         try {
@@ -38,23 +55,14 @@ int main() {
     std::invalid_argument& erreur) {
         std::cout << "Erreur : " << erreur.what() << '\n';
 
-        try {
-            uin::creneau c4("20/12/2026", "25:90", "10:00");
-            std::cout << "Heure invalide acceptee.\n";
+    }
+        
 
-        } catch (const std::invalid_argument& erreur) {
-            std::cout << "Erreur heure : " << erreur.what() << '\n';
-        }
-
-        try {
-            uin::creneau c5("20/12/2026", "10:00", "08:00");
-            std::cout << "Intervalle incorrect accepte. \n";
-        } catch (const std::invalid_argument& erreur) {
-            std::cout << "Erreur intervalle : << erreur.what() << '\n";
-        }
     return 0;
+
 }
 }
-}
+     
+        
 
     
