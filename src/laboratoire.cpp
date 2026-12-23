@@ -72,6 +72,21 @@ Laboratoire::trouverPoste(const IdPoste& id) const {
 bool Laboratoire::contientPoste(const IdPoste& id) const {
     return trouverPoste(id) != nullptr;
 }
+
+bool Laboratoire::possedeLogicielsRequis(
+    const std::vector<std::string>& logicielsRequis
+) const {
+    for (const auto& poste : postes_) {
+        for (const auto& logiciel : logicielsRequis) {
+            if (!poste.possedeLogiciel(logiciel)) {
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
 }
 
 

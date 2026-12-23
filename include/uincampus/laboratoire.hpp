@@ -29,8 +29,12 @@ public:
     [[nodiscard]] std::size_t getNombrePostes() const;
     [[nodiscard]] const Poste* trouverPoste(const IdPoste& id) const;
     [[nodiscard]] bool contientPoste(const IdPoste& id) const;
+[[nodiscard]] bool possedeLogicielsRequis(
+    const std::vector<std::string>& logicielsRequis
+) const;
 
 };
+
 
 }
 

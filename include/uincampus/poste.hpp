@@ -16,10 +16,11 @@ namespace uin {
 
     class Poste {
     private:
-        IdPoste id_;
-        std::string marque_;
-        std::string modele_;
-        EtatPoste etat_;
+    IdPoste id_;
+    std::string marque_;
+    std::string modele_;
+    EtatPoste etat_;
+    std::vector<std::string> logiciels_;
 
     public:
         Poste(IdPoste id, std::string marque, std::string modele);
@@ -30,6 +31,14 @@ namespace uin {
 
         void changerEtat(EtatPoste nouvelEtat);
 
+void installerLogiciel(const std::string& logiciel);
+
+[[nodiscard]] bool possedeLogiciel(
+    const std::string& logiciel
+) const;
+
+[[nodiscard]] const std::vector<std::string>&
+getLogiciels() const;
     }; 
 
 }

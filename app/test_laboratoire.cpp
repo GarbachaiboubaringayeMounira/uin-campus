@@ -1,5 +1,5 @@
 #include "uincampus/laboratoire.hpp"
-#include "exceptions.hpp"
+#include "uincampus/exceptions.hpp"
 #include <iostream>
 #include <stdexcept>
 
@@ -19,6 +19,16 @@ int main() {
 
     uin::Poste poste3("POSTE-003", "Lenovo", "ThinkPad");
 
+ // Installation des logiciels
+poste1.installerLogiciel("Python");
+poste1.installerLogiciel("Code::Blocks");
+
+poste2.installerLogiciel("Python");
+poste2.installerLogiciel("Code::Blocks");
+
+poste3.installerLogiciel("Python");
+poste3.installerLogiciel("Code::Blocks");
+
 
     // Ajout des ordinateurs au laboratoire
     lab.ajouterPoste(poste1);
@@ -37,6 +47,31 @@ int main() {
     std::cout << "Identifiant : " << lab.getId() << '\n';
     std::cout << "Localisation : " << lab.getLocalisation() << '\n';
     std::cout << "Nombre de postes : " << lab.getNombrePostes() << '\n';
+
+    // Test LAB-04 : verification des logiciels requis
+std::vector<std::string> logicielsRequis = {
+    "Python",
+    "Code::Blocks"
+};
+
+if (lab.possedeLogicielsRequis(logicielsRequis)) {
+    std::cout << "LAB-04 : Tous les postes possedent les logiciels requis.\n";
+} else {
+    std::cout << "LAB-04 : Certains logiciels requis sont absents.\n";
+}
+
+// Test negatif : logiciel absent
+std::vector<std::string> logicielsManquants = {
+    "Python",
+    "Code::Blocks",
+    "Java"
+};
+
+if (!lab.possedeLogicielsRequis(logicielsManquants)) {
+    std::cout << "LAB-04 : Test reussi, logiciel manquant detecte.\n";
+} else {
+    std::cout << "LAB-04 : Erreur, logiciel manquant non detecte.\n";
+}
 
     // Recherche d'un poste
     const uin::Poste* resultat = lab.trouverPoste("Poste-002");

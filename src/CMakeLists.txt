@@ -19,7 +19,11 @@ add_library(uincampus_core
     evaluation.cpp
     poste.cpp
     laboratoire.cpp
-    creneau.cpp)
+    creneau.cpp
+    reservation.cpp
+    reservation_laboratoire.cpp
+    reservation_poste.cpp
+    parc_informatique.cpp)
 
 add_library(uin::core ALIAS uincampus_core)
 
